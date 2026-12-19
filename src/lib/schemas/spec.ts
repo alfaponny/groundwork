@@ -5,8 +5,8 @@ export const specSchema = z.object({
   problem: z.string(),
   targetUsers: z.string(),
   mvpFeatures: z.array(z.string()),
-  hourEstimate: z.number().int(),
-  complexityTier: z.enum(['simple', 'medium', 'advanced']),
+  hourEstimate: z.object({ min: z.number().int(), max: z.number().int() }),
+  complexityTier: z.enum(['small', 'medium', 'large', 'open']),
 });
 export type Spec = z.infer<typeof specSchema>;
 
@@ -15,7 +15,7 @@ export const answersSchema = z.object({
   targetUsers: z.string(),
   keyProblems: z.string(),
   timeline: z.string(),
-  complexityLevel: z.enum(['simple', 'medium', 'advanced']),
+  complexityLevel: z.enum(['small', 'medium', 'large', 'open']),
 });
 export type Answers = z.infer<typeof answersSchema>;
 

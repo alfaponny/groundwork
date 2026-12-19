@@ -51,18 +51,24 @@
     "spec": {
       "title": "In short",
       "features": "MVP features",
-      "estimate": "Time & budget",
+      "estimate": "Time estimate",
       "estimateValue": "Approx. {hours} hours · {tier} complexity",
       "tier": {
-        "simple": "simple",
-        "medium": "medium",
-        "advanced": "advanced"
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "open": "Extra large"
       }
     },
-    "budget": {
-      "tierHeader": "Complexity",
+    "time": {
+      "tierHeader": "Project size",
       "hoursHeader": "Estimated hours",
-      "yourEstimate": "Your estimate"
+      "yourEstimate": "Your estimate",
+      "parttime": "Part-time ({hours} h/week)",
+      "fulltime": "Full-time ({hours}\u00a0h/week)",
+      "weeks": "{range} {count, plural, one {week} other {weeks}}",
+      "letsTalk": "Let's talk",
+      "note": "Full-time is by agreement and subject to availability."
     },
     "nextStep": {
       "title": "Next step",

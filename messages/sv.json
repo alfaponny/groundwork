@@ -2,7 +2,7 @@
   "ContactForm": {
     "heading": "Testa Groundwork",
     "name": { "label": "Namn", "placeholder": "Proto Typ" },
-      "email": { "label": "Email", "placeholder": "namn@företag.se" },
+    "email": { "label": "Email", "placeholder": "namn@företag.se" },
     "company": { "label": "Företag", "placeholder": "Ditt Företag" },
     "submit": { "label": "Skicka" },
     "submitError": "Något gick fel. Försök igen senare.",
@@ -53,15 +53,21 @@
       "estimate": "Tidsåtgång",
       "estimateValue": "Ca {hours} timmar · {tier} komplexitet",
       "tier": {
-        "simple": "enkel",
-        "medium": "medel",
-        "advanced": "avancerad"
+        "small": "Liten",
+        "medium": "Medium",
+        "large": "Stor",
+        "open": "Extra stor"
       }
     },
-    "budget": {
-      "tierHeader": "Komplexitet",
+    "time": {
+      "tierHeader": "Projektstorlek",
       "hoursHeader": "Uppskattade timmar",
-      "yourEstimate": "Din uppskattning"
+      "yourEstimate": "Din uppskattning",
+      "parttime": "Deltid ({hours} h/vecka)",
+      "fulltime": "Heltid ({hours} h/vecka)",
+      "weeks": "{range} {count, plural, one {vecka} other {veckor}}",
+      "letsTalk": "Låt oss prata",
+      "note": "Heltid i mån av tid och enligt överenskommelse."
     },
     "nextStep": {
       "title": "Nästa steg",

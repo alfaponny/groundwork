@@ -18,7 +18,7 @@ const mockSpec: Spec = {
     'Weekly digest of stalled deals',
     'Integration with HubSpot and Salesforce',
   ],
-  hourEstimate: 145,
+  hourEstimate: { min: 30, max: 60 },
   complexityTier: 'medium',
 };
 

@@ -6,6 +6,8 @@ A ChatGPT-native lead-generation app built on the [OpenAI Apps SDK](https://deve
 
 > **Note:** This is a sanitized portfolio version of a prototype I built solo in 2026 at a web development consultant agency to demonstrate the OpenAI Apps SDK / MCP flow. Credentials, internal endpoints, brand assets, and deployment-specific details have been removed or replaced with neutral placeholders (the demo brand "Alfaponny Studio"). The code reflects my own implementation work.
 
+> **v1** The version from my internship and degree project at Nackademin (April–May 2026) is preserved as [release v1.0.0](https://github.com/alfaponny/groundwork/releases/tag/v1.0.0). `main` continues to be reworked for my portfolio and is heading in a new direction.
+
 ## Table of Contents
 
 - [How It Works](#how-it-works)

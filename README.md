@@ -46,10 +46,6 @@ The app is **bilingual (Swedish / English)** — all UI copy, prompts, and PDF t
 | Styling | Tailwind CSS |
 | Deployment | Docker |
 
-git remote add origin https://github.com/alfaponny/groundwork.git
-git branch -M main
-git push -u origin main
-
 ## Project Structure
 
 ```

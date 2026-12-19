@@ -109,6 +109,7 @@ export const tableStyles = StyleSheet.create({
     fontFamily: pdfFont.bold,
     color: pdfColors.primary,
     fontSize: pdfFontSize.small,
+    lineHeight: 1.5,
   },
   selectedRow: { backgroundColor: '#fdeee9' },
 });

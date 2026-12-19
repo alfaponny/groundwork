@@ -12,7 +12,7 @@ import {
   gapsSchema,
 } from '../../../lib/schemas/spec';
 import { generateSpec } from '@/src/lib/tools/generateSpec';
-import { budgetFor } from '@/src/lib/budget';
+import { hoursFor } from '@/src/lib/estimate';
 import { analyzeMarket } from '@/src/lib/tools/analyzeMarket';
 import { identifyGaps } from '@/src/lib/tools/identifyGaps';
 import { generatePdf } from '@/src/lib/tools/generatePdf';
@@ -24,7 +24,7 @@ const baseHandler = createMcpHandler(
       {
         title: 'generate product spec',
         description:
-          'Produce a first-draft product spec and budget estimate, using Q5 complexity level to calibrate the 120-170 hour range.',
+          'Produce a first-draft product spec and a time estimate in hours, based on the size of the project.',
         inputSchema: {
           answers: answersSchema,
           locale: z.enum(['sv', 'en']).default('sv'),
@@ -40,7 +40,7 @@ const baseHandler = createMcpHandler(
         const spec = {
           ...core,
           complexityTier: answers.complexityLevel,
-          hourEstimate: budgetFor(answers.complexityLevel),
+          hourEstimate: hoursFor(answers.complexityLevel),
         };
         if (resolved)
           await updateSession(resolved.token, {

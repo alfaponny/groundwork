@@ -17,8 +17,9 @@ import { Text } from '@react-pdf/renderer';
 import { pdfFont, pdfSpacing, pdfColors } from '@/src/brand/pdfTokens';
 import { agency } from '@/src/brand/agency';
 import { blockStyles } from './styles';
-import { budgetFor } from '../budget';
+import { hoursFor, weeksFor, HOURS_PER_WEEK } from '../estimate';
 import { View } from '@react-pdf/renderer';
+import type { ProjectSize, Speed } from '../estimate';
 
 type Gaps = { opportunities: string[]; specRefinements: string[] };
 type T = (key: string, values?: Record<string, string | number>) => string;
@@ -110,7 +111,17 @@ function Gap({ gaps, t }: { gaps: Gaps; t: T }) {
   );
 }
 
-const TIERS = ['simple', 'medium', 'advanced'] as const;
+const TIERS = ['small', 'medium', 'large', 'open'] as const;
+const TIME_COLS = { size: 1.25, hours: 1.35, parttime: 1.4, fulltime: 2 };
+
+function weeksText(size: ProjectSize, speed: Speed, t: T) {
+  const weeks = weeksFor(size, speed);
+  if (weeks === null) return t('time.letsTalk');
+
+  const range =
+    weeks.min === weeks.max ? `${weeks.min}` : `${weeks.min}–${weeks.max}`;
+  return t('time.weeks', { range, count: weeks.max });
+}
 
 function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
   return (
@@ -119,20 +130,26 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
       <BulletList items={spec.mvpFeatures} />
       <View style={{ marginTop: pdfSpacing.paragraph }} />
       <Subheading>{t('spec.estimate')}</Subheading>
-      <Table style={{ alignSelf: 'flex-start', width: '70%' }}>
+      <Table style={{ alignSelf: 'flex-start', width: '100%' }}>
         <TableRow header>
-          <TableCell header flex={2}>
-            {t('budget.tierHeader')}
+          <TableCell header flex={TIME_COLS.size}>
+            {t('time.tierHeader')}
           </TableCell>
-          <TableCell header flex={1}>
-            {t('budget.hoursHeader')}
+          <TableCell header flex={TIME_COLS.hours}>
+            {t('time.hoursHeader')}
+          </TableCell>
+          <TableCell header flex={TIME_COLS.parttime}>
+            {t('time.parttime', { hours: HOURS_PER_WEEK.parttime })}
+          </TableCell>
+          <TableCell header flex={TIME_COLS.fulltime}>
+            {t('time.fulltime', { hours: HOURS_PER_WEEK.fulltime })}
           </TableCell>
         </TableRow>
         {TIERS.map((tier) => {
           const selected = tier === spec.complexityTier;
           return (
             <TableRow key={tier} highlight={selected}>
-              <TableCell flex={2}>
+              <TableCell flex={TIME_COLS.size}>
                 <Text
                   style={selected ? { fontFamily: pdfFont.bold } : undefined}
                 >
@@ -140,15 +157,24 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
                 </Text>
                 {selected && (
                   <Text style={blockStyles.cardMeta}>
-                    {t('budget.yourEstimate')}
+                    {t('time.yourEstimate')}
                   </Text>
                 )}
               </TableCell>
-              <TableCell flex={1}>{`${budgetFor(tier)} h`}</TableCell>
+              <TableCell
+                flex={TIME_COLS.hours}
+              >{`${hoursFor(tier).min}-${hoursFor(tier).max} h`}</TableCell>
+              <TableCell flex={TIME_COLS.parttime}>
+                {weeksText(tier, 'parttime', t)}
+              </TableCell>
+              <TableCell flex={TIME_COLS.fulltime}>
+                {weeksText(tier, 'fulltime', t)}
+              </TableCell>
             </TableRow>
           );
         })}
       </Table>
+      <Body>{t('time.note')}</Body>
     </Section>
   );
 }

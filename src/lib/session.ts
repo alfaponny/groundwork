@@ -25,7 +25,7 @@ const key = (token: string) => `session:${token}`;
 export async function createSession(data: Omit<Session, 'createdAt'>) {
   const token = crypto.randomUUID();
   const payload: Session = { ...data, createdAt: new Date().toISOString() };
-  await redis.set(key(token), JSON.stringify(payload), 'EX', TTL_SECONDS);
+  await redis.set(key(token), payload, { ex: TTL_SECONDS });
   return token;
 }
 
@@ -39,8 +39,7 @@ export async function getSession(token: string): Promise<Session | null> {
       createdAt: new Date().toISOString(),
     };
   }
-  const raw = await redis.get(key(token));
-  return raw ? JSON.parse(raw) : null;
+  return redis.get<Session>(key(token));
 }
 
 export async function updateSession(
@@ -50,11 +49,10 @@ export async function updateSession(
   if (token === process.env.MCP_SERVICE_TOKEN) {
     return null;
   }
-  const raw = await redis.get(key(token));
-  if (!raw) return null;
-  const current = JSON.parse(raw) as Session;
+  const current = await redis.get<Session>(key(token));
+  if (!current) return null;
   const next = { ...current, ...patch };
-  await redis.set(key(token), JSON.stringify(next), 'EX', TTL_SECONDS);
+  await redis.set(key(token), next, { ex: TTL_SECONDS });
   return next;
 }
 
@@ -69,7 +67,7 @@ export async function resolveUserSession(
     const s = await getSession(userSessionToken);
     if (s) return { token: userSessionToken, session: s };
   }
-  const latest = await redis.get('latest_chatkit_session');
+  const latest = await redis.get<string>('latest_chatkit_session');
   if (latest) {
     const s = await getSession(latest);
     if (s) return { token: latest, session: s };

@@ -16,6 +16,24 @@ import { hoursFor } from '@/src/lib/estimate';
 import { analyzeMarket } from '@/src/lib/tools/analyzeMarket';
 import { identifyGaps } from '@/src/lib/tools/identifyGaps';
 import { generatePdf } from '@/src/lib/tools/generatePdf';
+import { toolLimiter } from '@/src/lib/rateLimit';
+
+async function checkToolLimit(toolName: string, token = 'unknown') {
+  const { success, reason } = await toolLimiter.limit(
+    `session:${token}:${toolName}`,
+  );
+  if (success && reason !== 'timeout') return null;
+
+  const text =
+    reason === 'timeout'
+      ? 'The usage check is temporarily unavailable. Ask the visitor to try again in a few minutes.'
+      : 'This visitor has reached the hourly limit for this tool. Ask them to try again in an hour, and do not call the tool again.';
+
+  return {
+    isError: true,
+    content: [{ type: 'text' as const, text }],
+  };
+}
 
 const baseHandler = createMcpHandler(
   (server) => {
@@ -32,6 +50,9 @@ const baseHandler = createMcpHandler(
         outputSchema: specSchema.shape,
       },
       async ({ answers, locale }, { authInfo }) => {
+        const limited = await checkToolLimit('generate_spec', authInfo?.token);
+        if (limited) return limited;
+
         const resolved = await resolveUserSession();
         const effectiveLocale = resolved?.session.locale ?? locale;
 
@@ -70,6 +91,8 @@ const baseHandler = createMcpHandler(
         outputSchema: { competitors: z.array(competitorSchema) },
       },
       async ({ spec, locale }, { authInfo }) => {
+        const limited = await checkToolLimit('analyze_market', authInfo?.token);
+        if (limited) return limited;
         const resolved = await resolveUserSession();
         const effectiveLocale = resolved?.session.locale ?? locale;
 
@@ -108,6 +131,8 @@ const baseHandler = createMcpHandler(
         outputSchema: gapsSchema.shape,
       },
       async ({ spec, competitors, locale }, { authInfo }) => {
+        const limited = await checkToolLimit('identify_gaps', authInfo?.token);
+        if (limited) return limited;
         const resolved = await resolveUserSession();
         const effectiveLocale = resolved?.session.locale ?? locale;
 
@@ -169,7 +194,7 @@ const baseHandler = createMcpHandler(
         }
 
         if (!effectiveToken) {
-          const latestToken = await redis.get('latest_chatkit_session');
+          const latestToken = await redis.get<string>('latest_chatkit_session');
           if (latestToken) effectiveToken = latestToken;
         }
 

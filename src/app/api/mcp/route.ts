@@ -19,17 +19,19 @@ import { generatePdf } from '@/src/lib/tools/generatePdf';
 import { toolLimiter } from '@/src/lib/rateLimit';
 
 async function checkToolLimit(toolName: string, token = 'unknown') {
-  const { success } = await toolLimiter.limit(`session:${token}:${toolName}`);
-  if (success) return null;
+  const { success, reason } = await toolLimiter.limit(
+    `session:${token}:${toolName}`,
+  );
+  if (success && reason !== 'timeout') return null;
+
+  const text =
+    reason === 'timeout'
+      ? 'The usage check is temporarily unavailable. Ask the visitor to try again in a few minutes.'
+      : 'This visitor has reached the hourly limit for this tool. Ask them to try again in an hour, and do not call the tool again.';
 
   return {
     isError: true,
-    content: [
-      {
-        type: 'text' as const,
-        text: 'This visitor has reached the hourly limit for this tool. Ask them to try again in an hour, and do not call the tool again.',
-      },
-    ],
+    content: [{ type: 'text' as const, text }],
   };
 }
 

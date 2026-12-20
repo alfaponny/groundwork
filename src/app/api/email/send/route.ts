@@ -35,12 +35,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ errors: parsed.error.issues }, { status: 400 });
   }
 
-  const { success } = await emailLimiter.limit(token);
+  const { success, reason, reset } = await emailLimiter.limit(token);
+
+  if (reason === 'timeout') {
+    return NextResponse.json(
+      { error: 'Rate limit check timed out. Please try again in a moment' },
+      { status: 503 },
+    );
+  }
 
   if (!success) {
     return NextResponse.json(
       { error: 'Too many requests. Please try again later.' },
-      { status: 429 },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.ceil((reset - Date.now()) / 1000)),
+        },
+      },
     );
   }
 

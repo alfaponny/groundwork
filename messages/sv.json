@@ -51,27 +51,29 @@
       "title": "I korthet",
       "features": "MVP-funktioner",
       "estimate": "Tidsåtgång",
-      "estimateValue": "Ca {hours} timmar · {tier} komplexitet",
       "tier": {
         "small": "Liten",
         "medium": "Medium",
         "large": "Stor",
-        "open": "Extra stor"
+        "open": "Sky is the limit"
       }
     },
     "time": {
       "tierHeader": "Projektstorlek",
       "hoursHeader": "Uppskattade timmar",
       "yourEstimate": "Din uppskattning",
+      "hours": "{range}\u00a0h",
+      "hoursFrom": "Från {hours}\u00a0h",
       "parttime": "Deltid ({hours} h/vecka)",
       "fulltime": "Heltid ({hours} h/vecka)",
       "weeks": "{range} {count, plural, one {vecka} other {veckor}}",
       "letsTalk": "Låt oss prata",
+      "openNote": "”{label}” betyder större än ett standarduppdrag. Timmarna är en utgångspunkt. Låt oss prata om det!",
       "note": "Heltid i mån av tid och enligt överenskommelse."
     },
     "nextStep": {
       "title": "Nästa steg",
-      "body": "Vill du ta idén vidare? Vi pratar gärna igenom den och förvandlar skissen till en konkret plan.",
+      "body": "Vill du ta idén vidare? Jag pratar gärna igenom den och förvandlar skissen till en konkret plan.",
       "contact": "Hör av dig på {email}."
     }
   },

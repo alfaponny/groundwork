@@ -52,27 +52,29 @@
       "title": "In short",
       "features": "MVP features",
       "estimate": "Time estimate",
-      "estimateValue": "Approx. {hours} hours · {tier} complexity",
       "tier": {
         "small": "Small",
         "medium": "Medium",
         "large": "Large",
-        "open": "Extra large"
+        "open": "Sky's the limit"
       }
     },
     "time": {
       "tierHeader": "Project size",
       "hoursHeader": "Estimated hours",
       "yourEstimate": "Your estimate",
+      "hours": "{range}\u00a0h",
+      "hoursFrom": "From {hours}\u00a0h",
       "parttime": "Part-time ({hours} h/week)",
       "fulltime": "Full-time ({hours}\u00a0h/week)",
       "weeks": "{range} {count, plural, one {week} other {weeks}}",
       "letsTalk": "Let's talk",
+      "openNote": "“{label}” means bigger than a standard build. The hours are a starting point. I'd want a conversation to agree on a common timeline.",
       "note": "Full-time is by agreement and subject to availability."
     },
     "nextStep": {
       "title": "Next step",
-      "body": "Want to take this idea further? We'd love to talk it through and turn this outline into a concrete plan.",
+      "body": "Want to take this idea further? I'd love to talk it through and turn this outline into a concrete plan.",
       "contact": "Get in touch at {email}."
     }
   },

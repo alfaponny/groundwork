@@ -19,7 +19,7 @@ import { agency } from '@/src/brand/agency';
 import { blockStyles } from './styles';
 import { hoursFor, weeksFor, HOURS_PER_WEEK } from '../estimate';
 import { View } from '@react-pdf/renderer';
-import type { ProjectSize, Speed } from '../estimate';
+import type { ProjectSize, Range, Speed } from '../estimate';
 
 type Gaps = { opportunities: string[]; specRefinements: string[] };
 type T = (key: string, values?: Record<string, string | number>) => string;
@@ -114,13 +114,20 @@ function Gap({ gaps, t }: { gaps: Gaps; t: T }) {
 const TIERS = ['small', 'medium', 'large', 'open'] as const;
 const TIME_COLS = { size: 1.25, hours: 1.35, parttime: 1.4, fulltime: 2 };
 
+function formatRange({ min, max }: Range) {
+  return min === max ? `${min}` : `${min}–${max}`;
+}
+
+function hoursText(size: ProjectSize, t: T) {
+  const hours = hoursFor(size);
+  if (size === 'open') return t('time.hoursFrom', { hours: hours.min });
+  return t('time.hours', { range: formatRange(hours) });
+}
+
 function weeksText(size: ProjectSize, speed: Speed, t: T) {
   const weeks = weeksFor(size, speed);
   if (weeks === null) return t('time.letsTalk');
-
-  const range =
-    weeks.min === weeks.max ? `${weeks.min}` : `${weeks.min}–${weeks.max}`;
-  return t('time.weeks', { range, count: weeks.max });
+  return t('time.weeks', { range: formatRange(weeks), count: weeks.max });
 }
 
 function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
@@ -161,9 +168,7 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
                   </Text>
                 )}
               </TableCell>
-              <TableCell
-                flex={TIME_COLS.hours}
-              >{`${hoursFor(tier).min}-${hoursFor(tier).max} h`}</TableCell>
+              <TableCell flex={TIME_COLS.hours}>{hoursText(tier, t)}</TableCell>
               <TableCell flex={TIME_COLS.parttime}>
                 {weeksText(tier, 'parttime', t)}
               </TableCell>
@@ -174,6 +179,7 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
           );
         })}
       </Table>
+      <Body>{t('time.openNote', { label: t('spec.tier.open') })}</Body>
       <Body>{t('time.note')}</Body>
     </Section>
   );

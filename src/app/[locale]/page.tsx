@@ -16,7 +16,6 @@ export default function Home() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [emailSent, setEmailSent] = useState(false);
   const [isSendingEmail, setIsSendingEmail] = useState(false);
-  const [pdfExpiresAt, setPdfExpiresAt] = useState<string | null>(null);
   const [pdfStatus, setPdfStatus] = useState<string | null>(null);
 
   type ContactFormFields = Omit<Contact, 'locale'>;
@@ -53,7 +52,6 @@ export default function Home() {
       });
       if (!res.ok) return;
       const data = await res.json();
-      if (data.pdfExpiresAt) setPdfExpiresAt(data.pdfExpiresAt);
       if (data.pdfUrl) {
         setPdfUrl(data.pdfUrl);
       }
@@ -126,19 +124,24 @@ export default function Home() {
     if (!pdfUrl || !customerFormData.email) return;
     setIsSendingEmail(true);
     try {
-      await fetch('/api/email/send', {
+      const response = await fetch('/api/email/send', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${sessionToken}`,
+        },
         body: JSON.stringify({
           ...customerFormData,
           locale,
-          pdfUrl,
-          pdfExpiresAt,
         }),
       });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       setEmailSent(true);
     } catch (err) {
       console.error('Email send failed', err);
+      alert(t('submitError'));
     } finally {
       setIsSendingEmail(false);
     }

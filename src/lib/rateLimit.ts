@@ -12,3 +12,9 @@ export const toolLimiter = new Ratelimit({
   limiter: Ratelimit.slidingWindow(5, '1h'),
   prefix: 'ratelimit:tool',
 });
+
+export const emailLimiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(5, '1h'),
+  prefix: 'ratelimit:email',
+});

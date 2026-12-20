@@ -41,7 +41,7 @@ The app is **bilingual (Swedish / English)** — all UI copy, prompts, and PDF t
 | Validation | Zod (all tool inputs/outputs) |
 | PDF | `@react-pdf/renderer` → signed URL (no headless Chromium) |
 | Storage | S3-compatible blob storage (`@aws-sdk/client-s3`) |
-| Session store | Redis (`ioredis`), TTL-based |
+| Session store | Upstash Redis over HTTP (`@upstash/redis`), TTL-based |
 | Email | SMTP (Nodemailer) |
 | Styling | Tailwind CSS |
 | Deployment | Docker |
@@ -79,8 +79,9 @@ src/
 Copy `.env.example` to `.env.local` and fill in your own credentials:
 
 ```bash
-# Session store
-REDIS_URL=
+# Session store (Upstash Redis)
+KV_REST_API_URL=
+KV_REST_API_TOKEN=
 
 # OpenAI
 OPENAI_API_KEY=

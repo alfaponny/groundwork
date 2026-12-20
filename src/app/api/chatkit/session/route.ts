@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     const data = await response.json();
 
     const { redis } = await import('@/src/lib/redis');
-    await redis.set('latest_chatkit_session', token, 'EX', 1800);
+    await redis.set('latest_chatkit_session', token, { ex: 1800 });
 
     return NextResponse.json({ client_secret: data.client_secret });
   } catch (error) {

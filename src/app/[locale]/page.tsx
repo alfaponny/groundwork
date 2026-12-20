@@ -45,8 +45,9 @@ export default function Home() {
   }, [locale]);
 
   useEffect(() => {
-    if (!sessionToken) return;
+    if (!sessionToken || pdfUrl) return;
     const interval = setInterval(async () => {
+      if (document.hidden) return;
       const res = await fetch('/api/session', {
         headers: { Authorization: `Bearer ${sessionToken}` },
       });
@@ -61,7 +62,7 @@ export default function Home() {
       }
     }, 3000);
     return () => clearInterval(interval);
-  }, [sessionToken]);
+  }, [sessionToken, pdfUrl]);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,

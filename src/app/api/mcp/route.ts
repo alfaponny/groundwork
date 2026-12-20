@@ -169,7 +169,7 @@ const baseHandler = createMcpHandler(
         }
 
         if (!effectiveToken) {
-          const latestToken = await redis.get('latest_chatkit_session');
+          const latestToken = await redis.get<string>('latest_chatkit_session');
           if (latestToken) effectiveToken = latestToken;
         }
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { contactSchema } from '@/src/lib/schemas/contact';
-import { createSession, getSession, updateSession } from '@/src/lib/session';
+import { getSession, updateSession } from '@/src/lib/session';
 
 export async function GET(req: Request) {
   const auth = req.headers.get('Authorization') ?? '';
@@ -21,25 +21,6 @@ export async function GET(req: Request) {
     pdfExpiresAt: session.pdfExpiresAt ?? null,
     pdfStatus: session.pdfStatus ?? null,
   });
-}
-
-export async function POST(req: Request) {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch (error) {
-    return NextResponse.json({ errors: 'Invalid JSON' }, { status: 400 });
-  }
-
-  const parsed = contactSchema.safeParse(body);
-
-  if (!parsed.success) {
-    return NextResponse.json({ errors: parsed.error.issues }, { status: 400 });
-  }
-
-  const token = await createSession(parsed.data);
-
-  return NextResponse.json({ token }, { status: 201 });
 }
 
 export async function PATCH(req: Request) {

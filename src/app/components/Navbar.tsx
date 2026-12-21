@@ -8,7 +8,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <div className="text-primary relative flex h-[100px] items-center">
+    <div className="text-primary relative flex h-25 items-center">
       <div className="cursor-pointer">
         {isOpen ? (
           <AiOutlineClose size={50} onClick={() => setIsOpen(false)} />

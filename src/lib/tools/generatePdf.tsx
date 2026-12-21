@@ -1,17 +1,9 @@
 import { renderToBuffer } from '@react-pdf/renderer';
 import { getTranslations } from 'next-intl/server';
-import fs from 'node:fs';
-import path from 'node:path';
 import { SpecDocument } from '../pdf/SpecDocument';
 import { uploadPdf } from '../storage';
 import type { Session } from '../session';
-
-const LOGO_DATA_URL = (() => {
-  const buf = fs.readFileSync(
-    path.join(process.cwd(), 'public', 'karlogo-teal.png'),
-  );
-  return `data:image/png;base64,${buf.toString('base64')}`;
-})();
+import { LOGO_DATA_URL } from '@/src/brand/logo';
 
 export async function generatePdf({
   token,

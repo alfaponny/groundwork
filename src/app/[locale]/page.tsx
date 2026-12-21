@@ -212,7 +212,7 @@ export default function Home() {
               value={customerFormData.name}
               onChange={handleChange}
               placeholder={t('name.placeholder')}
-              className="bg-inputbg border-primary/30 my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               minLength={2}
               maxLength={100}
               required
@@ -232,7 +232,7 @@ export default function Home() {
               value={customerFormData.company}
               onChange={handleChange}
               placeholder={t('company.placeholder')}
-              className="bg-inputbg border-primary/30 my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               minLength={2}
               maxLength={100}
               required
@@ -255,7 +255,7 @@ export default function Home() {
               type="email"
               onChange={handleChange}
               placeholder={t('email.placeholder')}
-              className="bg-inputbg border-primary/30 my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               maxLength={100}
               required
             />

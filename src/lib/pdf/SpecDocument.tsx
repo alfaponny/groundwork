@@ -15,8 +15,8 @@ import {
 import type { Spec, Competitor } from '../schemas/spec';
 import { Text } from '@react-pdf/renderer';
 import { pdfFont, pdfSpacing, pdfColors } from '@/src/brand/pdfTokens';
-import { agency } from '@/src/brand/agency';
-import { blockStyles } from './styles';
+import { developer } from '@/src/brand/developer';
+import { blockStyles, textStyles } from './styles';
 import { hoursFor, weeksFor, HOURS_PER_WEEK } from '../estimate';
 import { View } from '@react-pdf/renderer';
 import type { ProjectSize, Range, Speed } from '../estimate';
@@ -24,7 +24,7 @@ import type { ProjectSize, Range, Speed } from '../estimate';
 type Gaps = { opportunities: string[]; specRefinements: string[] };
 type T = (key: string, values?: Record<string, string | number>) => string;
 
-const CONTACT_EMAIL = 'example@mail.com'; // Replace with your actual contact email
+const CONTACT_EMAIL = developer.salesEmail;
 
 export type SpecPdfProps = {
   spec: Spec;
@@ -69,7 +69,7 @@ function Competitors({ competitors, t }: { competitors: Competitor[]; t: T }) {
         {competitors.map((c) => (
           <TableRow key={c.name}>
             <TableCell flex={COMP_COLS.name}>
-              <Text style={{ fontFamily: pdfFont.bold }}>{c.name}</Text>
+              <Text style={textStyles.strong}>{c.name}</Text>
               <Text style={blockStyles.cardMeta}>{c.url}</Text>
             </TableCell>
             <TableCell flex={COMP_COLS.summary}>{c.oneLiner}</TableCell>
@@ -158,7 +158,7 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
             <TableRow key={tier} highlight={selected}>
               <TableCell flex={TIME_COLS.size}>
                 <Text
-                  style={selected ? { fontFamily: pdfFont.bold } : undefined}
+                  style={selected ? textStyles.strong : undefined}
                 >
                   {t(`spec.tier.${tier}`)}
                 </Text>
@@ -205,7 +205,7 @@ export function SpecDocument({
   contact,
 }: SpecPdfProps) {
   return (
-    <Document title={spec.title} author={agency.name}>
+    <Document title={spec.title} author={developer.name}>
       <Page size="A4" style={pageStyles.page}>
         <DocHeader title={spec.title} logoSrc={logoSrc} />
         <Briefing spec={spec} t={t} />

@@ -16,7 +16,7 @@ export default function PillButton({
   href,
 
 }: ButtonProps) {
-  const base = 'px-4 py-2 w-32 rounded-2xl text-white text-xs cursor-pointer text-center';
+  const base = 'px-4 py-2 w-32 rounded-2xl text-on-primary text-xs cursor-pointer text-center';
   const variants = {
     blue: 'bg-primary hover:bg-accent',
     orange: 'bg-darkorange hover:bg-accent',

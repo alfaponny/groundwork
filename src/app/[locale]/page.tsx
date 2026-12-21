@@ -1,7 +1,6 @@
 'use client';
 import { useTranslations, useLocale } from 'next-intl';
 import Header from '../components/Header';
-import OrangeLine from '../components/OrangeLine';
 import { FormEvent, ChangeEvent, useState, useEffect } from 'react';
 import PillButton from '../components/PillButton';
 import { contactSchema, type Contact } from '@/src/lib/schemas/contact';
@@ -150,11 +149,9 @@ export default function Home() {
   return (
     <>
       <Header />
-      <h1 className="text-header text-primary text-center font-bold">
+      <h1 className="text-header text-heading text-center font-bold">
         {t('heading')}
       </h1>
-
-      <OrangeLine />
 
       <div className="flex flex-col items-center gap-6">
         {sessionToken ? (
@@ -203,7 +200,7 @@ export default function Home() {
         >
           <div className="flex flex-col py-3">
             <div className="flex items-center gap-2">
-              <label htmlFor="name" className="py-1 text-sm">
+              <label htmlFor="name" className="text-muted py-1 text-sm">
                 {t('name.label')}
               </label>
               {errors.name && <p className="text-red-500">{t(errors.name)}</p>}
@@ -215,14 +212,14 @@ export default function Home() {
               value={customerFormData.name}
               onChange={handleChange}
               placeholder={t('name.placeholder')}
-              className="bg-inputbg border-lightgrey my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               minLength={2}
               maxLength={100}
               required
             />
           </div>
           <div className="flex flex-col py-3">
-            <label htmlFor="company" className="py-1 text-sm">
+            <label htmlFor="company" className="text-muted py-1 text-sm">
               {t('company.label')}
             </label>
             {errors.company && (
@@ -235,7 +232,7 @@ export default function Home() {
               value={customerFormData.company}
               onChange={handleChange}
               placeholder={t('company.placeholder')}
-              className="bg-inputbg border-lightgrey my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               minLength={2}
               maxLength={100}
               required
@@ -244,7 +241,7 @@ export default function Home() {
 
           <div className="flex flex-col py-3">
             <div className="flex items-center gap-2">
-              <label htmlFor="email" className="py-1 text-sm">
+              <label htmlFor="email" className="text-muted py-1 text-sm">
                 {t('email.label')}
               </label>
               {errors.email && (
@@ -258,7 +255,7 @@ export default function Home() {
               type="email"
               onChange={handleChange}
               placeholder={t('email.placeholder')}
-              className="bg-inputbg border-lightgrey my-1 rounded-lg border-1 border-solid p-2 text-xs"
+              className="bg-inputbg border-primary/30 my-1 rounded-lg border border-solid p-2 text-xs"
               maxLength={100}
               required
             />

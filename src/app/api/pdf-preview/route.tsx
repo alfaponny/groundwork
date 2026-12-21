@@ -3,8 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { SpecDocument } from '../../../lib/pdf/SpecDocument';
 import type { Spec, Competitor } from '../../..//lib/schemas/spec';
-import fs from 'node:fs';
-import path from 'node:path';
+import { LOGO_DATA_URL } from '@/src/brand/logo';
+
+const logoSrc = LOGO_DATA_URL;
 
 const mockSpec: Spec = {
   title: 'AI Sales Coach',
@@ -62,11 +63,6 @@ export async function GET(req: NextRequest) {
   const locale = localeParam === 'en' ? 'en' : 'sv';
 
   const t = await getTranslations({ locale, namespace: 'Pdf' });
-
-  const logoBuffer = fs.readFileSync(
-    path.join(process.cwd(), 'public', 'logo.png'),
-  );
-  const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`;
 
   const buffer = await renderToBuffer(
     <SpecDocument

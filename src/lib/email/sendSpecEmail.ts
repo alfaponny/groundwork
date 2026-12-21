@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import { renderSpecEmail } from './renderSpecEmail';
-import { agency } from '@/src/brand/agency';
+import { developer } from '@/src/brand/developer';
 import type { Session } from '../session';
 
 const transporter = nodemailer.createTransport({
@@ -29,8 +29,8 @@ export async function sendSpecEmail(args: SendValues) {
   await transporter.sendMail({
     from: process.env.GMAIL_USER!,
     to,
-    cc: agency.salesEmail,
-    replyTo: agency.salesEmail,
+    cc: developer.salesEmail,
+    replyTo: developer.salesEmail,
     subject,
     html,
     text,

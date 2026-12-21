@@ -2,30 +2,51 @@
 
 :root {
   color-scheme: light;
-  --color-background: #ffffff;
-  --color-foreground: #0a0a0a;
-  --color-primary: #325e86;
-  --color-accent: #f9b4a1;
-  --color-border: #e8e8e8;
+  --color-background: #faf8f5;
+  --color-foreground: #334155;
+  --color-primary: #0e7490;
+  --color-on-primary: #ffffff;
+  --color-accent: #164e63;
+  --color-heading: #164e63;
+  --color-muted: #4f6b73;
+  --color-border: #e7e5e4;
   --color-darkorange: #f37e5e;
-  --color-inputbg: #fafdff;
-  --color-lightgrey: #e8e8e8;
+  --color-inputbg: #f3f0eb;
+  --color-lightgrey: #e7e5e4;
 
   --radius-card: 0px;
   --radius-button: 8px;
   --radius-input: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-background: #0a0a0a;
+    --color-foreground: #ede9e4;
+    --color-primary: #5eead4;
+    --color-on-primary: #0a0a0a;
+    --color-accent: #ccfbf1;
+    --color-heading: #ccfbf1;
+    --color-muted: #9fbdb8;
+    --color-border: #292524;
+    --color-inputbg: color-mix(in oklab, #5eead4 15%, #1c1a18);
+    --color-lightgrey: #292524;
+  }
 }
 
 @theme inline {
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
   --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
   --color-accent: var(--color-accent);
+  --color-heading: var(--color-heading);
+  --color-muted: var(--color-muted);
   --color-border: var(--color-border);
   --color-darkorange: var(--color-darkorange);
   --color-inputbg: var(--color-inputbg);
   --color-lightgrey: var(--color-lightgrey);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-cabin-sans);
 
   --text-header: 4.6875rem;
   --text-subheader: 2.1875rem;
@@ -36,10 +57,26 @@
   --radius-input: var(--radius-input);
 }
 
+@layer base {
+  :root {
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-manrope), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-cabin-sans), sans-serif;
   font-size: var(--text-body);
 }

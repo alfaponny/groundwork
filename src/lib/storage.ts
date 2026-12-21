@@ -1,41 +1,26 @@
-import {
-  S3Client,
-  PutObjectCommand,
-  GetObjectCommand,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { put, issueSignedToken, presignUrl } from '@vercel/blob';
 
-const SEVEN_DAYS_SECONDS = 7 * 24 * 60 * 60;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-const s3 = new S3Client({
-  region: process.env.SPACES_REGION!,
-  endpoint: process.env.SPACES_ENDPOINT!,
-  credentials: {
-    accessKeyId: process.env.SPACES_KEY!,
-    secretAccessKey: process.env.SPACES_SECRET!,
-  },
-});
+export async function uploadPdf(buffer: Buffer, pathname: string) {
+  const blob = await put(pathname, buffer, {
+    access: 'private',
+    contentType: 'application/pdf',
+    ttlDays: 1,
+  });
 
-export async function uploadPdf(buffer: Buffer, key: string) {
-  await s3.send(
-    new PutObjectCommand({
-      Bucket: process.env.SPACES_BUCKET!,
-      Key: key,
-      Body: buffer,
-      ContentType: 'application/pdf',
-    }),
-  );
+  const validUntil = Date.now() + ONE_DAY_MS;
+  const signedToken = await issueSignedToken({
+    pathname: blob.pathname,
+    operations: ['get'],
+    validUntil,
+  });
 
-  const url = await getSignedUrl(
-    s3,
-    new GetObjectCommand({
-      Bucket: process.env.SPACES_BUCKET!,
-      Key: key,
-    }),
-    { expiresIn: SEVEN_DAYS_SECONDS },
-  );
-  return {
-    url,
-    expiresAt: new Date(Date.now() + SEVEN_DAYS_SECONDS * 1000).toISOString(),
-  };
+  const { presignedUrl } = await presignUrl(signedToken, {
+    operation: 'get',
+    pathname: blob.pathname,
+    access: 'private',
+  });
+
+  return { url: presignedUrl, expiresAt: new Date(validUntil).toISOString() };
 }

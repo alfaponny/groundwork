@@ -40,7 +40,7 @@ The app is **bilingual (Swedish / English)** — all UI copy, prompts, and PDF t
 | Chat UI | `@openai/chatkit-react` (embedded widget) |
 | Validation | Zod (all tool inputs/outputs) |
 | PDF | `@react-pdf/renderer` → signed URL (no headless Chromium) |
-| Storage | S3-compatible blob storage (`@aws-sdk/client-s3`) |
+| Storage | Vercel Blob, private storage (`@vercel/blob`) |
 | Session store | Upstash Redis over HTTP (`@upstash/redis`), TTL-based |
 | Email | SMTP (Nodemailer) |
 | Styling | Tailwind CSS |
@@ -90,12 +90,9 @@ CHATKIT_WORKFLOW_ID=
 # MCP auth
 MCP_SERVICE_TOKEN=
 
-# S3-compatible blob storage
-SPACES_KEY=
-SPACES_SECRET=
-SPACES_BUCKET=
-SPACES_REGION=
-SPACES_ENDPOINT=
+# Vercel blob 
+BLOB_STORE_ID=
+BLOB_READ_WRITE_TOKEN=
 
 # Email (SMTP)
 GMAIL_USER=

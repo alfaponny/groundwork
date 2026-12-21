@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (!token || !session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (!session.pdfUrl) {
+  if (!session.pdfUrl || !session.pdfExpiresAt) {
     return NextResponse.json({ error: 'No PDF found' }, { status: 404 });
   }
 
@@ -61,9 +61,7 @@ export async function POST(req: Request) {
   await sendSpecEmail({
     session: { ...session, name, email, company, locale },
     pdfUrl: session.pdfUrl,
-    expiresAt:
-      session.pdfExpiresAt ??
-      new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days from now
+    expiresAt: session.pdfExpiresAt,
     locale,
   });
 

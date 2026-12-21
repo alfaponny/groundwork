@@ -7,7 +7,9 @@ import { uploadPdf } from '../storage';
 import type { Session } from '../session';
 
 const LOGO_DATA_URL = (() => {
-  const buf = fs.readFileSync(path.join(process.cwd(), 'public', 'logo.png'));
+  const buf = fs.readFileSync(
+    path.join(process.cwd(), 'public', 'karlogo-teal.png'),
+  );
   return `data:image/png;base64,${buf.toString('base64')}`;
 })();
 

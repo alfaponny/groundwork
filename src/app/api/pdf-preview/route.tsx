@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
   const t = await getTranslations({ locale, namespace: 'Pdf' });
 
   const logoBuffer = fs.readFileSync(
-    path.join(process.cwd(), 'public', 'logo.png'),
+    path.join(process.cwd(), 'public', 'karlogo-teal.png'),
   );
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`;
 

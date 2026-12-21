@@ -1,17 +1,17 @@
 export const colors = {
-  primary: '#325e86',
-  accent: '#f9b4a1',
+  primary: '#0e7490',
+  accent: '#164e63',
   background: '#ffffff',
-  foreground: '#0a0a0a',
-  border: '#e8e8e8',
+  foreground: '#334155',
+  border: '#e7e5e4',
   darkorange: '#f37e5e',
   inputbg: '#fafdff',
   lightgrey: '#e8e8e8',
 };
 
 export const fonts = {
-  heading: 'var(--font-manrope)',
-  body: 'var(--font-manrope)',
+  heading: 'var(--font-cabin-sans)',
+  body: 'var(--font-cabin-sans)',
 } as const;
 
 export const fontSize = {

@@ -28,8 +28,10 @@ export const pageStyles = StyleSheet.create({
     marginBottom: pdfSpacing.paragraph,
   },
   logo: {
-    width: 120,
+    width: 220,
     flexShrink: 0,
+    alignSelf: 'flex-start',
+    marginTop: -16,
   },
   title: {
     fontFamily: pdfFont.bold,
@@ -64,10 +66,12 @@ export const textStyles = StyleSheet.create({
   subheading: {
     fontFamily: pdfFont.bold,
     fontSize: pdfFontSize.subheading,
+    color: pdfColors.accent,
     marginTop: pdfSpacing.paragraph,
     marginBottom: pdfSpacing.item,
   },
   body: { marginBottom: pdfSpacing.paragraph },
+  strong: { fontFamily: pdfFont.bold, color: pdfColors.accent },
 });
 
 export const blockStyles = StyleSheet.create({
@@ -96,7 +100,7 @@ export const tableStyles = StyleSheet.create({
     marginBottom: pdfSpacing.paragraph,
   },
   row: { flexDirection: 'row' },
-  headerRow: { backgroundColor: '#e3ebf3' },
+  headerRow: { backgroundColor: '#dee8e9' },
   cell: {
     borderRightWidth: 1,
     borderBottomWidth: 1,
@@ -111,5 +115,5 @@ export const tableStyles = StyleSheet.create({
     fontSize: pdfFontSize.small,
     lineHeight: 1.5,
   },
-  selectedRow: { backgroundColor: '#fdeee9' },
+  selectedRow: { backgroundColor: '#f3f0eb' },
 });

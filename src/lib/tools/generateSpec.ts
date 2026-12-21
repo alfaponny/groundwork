@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
-import { agency } from '@/src/brand/agency';
+import { developer } from '@/src/brand/developer';
 import { specCoreSchema, type Answers } from '../schemas/spec';
 
 export const generateSpec = async ({
@@ -12,8 +12,8 @@ export const generateSpec = async ({
 }) => {
   const openAi = new OpenAI();
 
-  const prompt = `You're a product spec writer for ${agency.name},
-    ${agency.descriptor}. Given 5 discovery answers, produce a concise product spec.
+  const prompt = `You're a product spec writer for ${developer.name},
+    ${developer.descriptor}. Given 5 discovery answers, produce a concise product spec.
     Respond in ${locale === 'sv' ? 'Swedish' : 'English'}.`;
 
   const response = await openAi.responses.parse({

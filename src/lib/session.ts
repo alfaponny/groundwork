@@ -1,5 +1,5 @@
 import { redis } from './redis';
-import { agency } from '@/src/brand/agency';
+import { developer } from '@/src/brand/developer';
 import type { Spec, Competitor } from './schemas/spec';
 
 type Gaps = { opportunities: string[]; specRefinements: string[] };
@@ -33,9 +33,9 @@ export async function getSession(token: string): Promise<Session | null> {
   if (token === process.env.MCP_SERVICE_TOKEN) {
     return {
       name: 'Service',
-      company: agency.name,
-      email: agency.serviceEmail,
-      locale: agency.defaultLocale,
+      company: developer.name,
+      email: developer.serviceEmail,
+      locale: developer.defaultLocale,
       createdAt: new Date().toISOString(),
     };
   }

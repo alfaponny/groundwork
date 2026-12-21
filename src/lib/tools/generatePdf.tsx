@@ -52,7 +52,7 @@ export async function generatePdf({
   );
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const objectKey = `pdfs/${timestamp}-$${crypto.randomUUID()}.pdf`;
+  const objectKey = `pdfs/${timestamp}-${crypto.randomUUID()}.pdf`;
   const { url, expiresAt } = await uploadPdf(Buffer.from(bufer), objectKey);
 
   return {

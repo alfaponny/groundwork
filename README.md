@@ -36,7 +36,7 @@ The app is **bilingual (Swedish / English)** — all UI copy, prompts, and PDF t
 | --- | --- |
 | Framework / Runtime | Next.js (App Router) / TypeScript / Node |
 | AI | OpenAI structured outputs + web search |
-| Protocol | Model Context Protocol via `@modelcontextprotocol/sdk` (Streamable HTTP) |
+| Protocol | Model Context Protocol via `mcp-handler` 2 and `@modelcontextprotocol/server` 2 |
 | Chat UI | `@openai/chatkit-react` (embedded widget) |
 | Validation | Zod (all tool inputs/outputs) |
 | PDF | `@react-pdf/renderer` → signed URL (no headless Chromium) |

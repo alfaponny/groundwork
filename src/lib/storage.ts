@@ -6,7 +6,6 @@ export async function uploadPdf(buffer: Buffer, pathname: string) {
   const blob = await put(pathname, buffer, {
     access: 'private',
     contentType: 'application/pdf',
-    ttlDays: 1,
   });
 
   const validUntil = Date.now() + ONE_DAY_MS;

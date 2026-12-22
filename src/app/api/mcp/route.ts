@@ -43,14 +43,17 @@ const baseHandler = createMcpHandler(
         title: 'generate product spec',
         description:
           'Produce a first-draft product spec and a time estimate in hours, based on the size of the project.',
-        inputSchema: {
+        inputSchema: z.object({
           answers: answersSchema,
           locale: z.enum(['sv', 'en']).default('sv'),
-        },
-        outputSchema: specSchema.shape,
+        }),
+        outputSchema: specSchema,
       },
-      async ({ answers, locale }, { authInfo }) => {
-        const limited = await checkToolLimit('generate_spec', authInfo?.token);
+      async ({ answers, locale }, context) => {
+        const limited = await checkToolLimit(
+          'generate_spec',
+          context.http?.authInfo?.token,
+        );
         if (limited) return limited;
 
         const resolved = await resolveUserSession();
@@ -84,14 +87,17 @@ const baseHandler = createMcpHandler(
         title: 'analyze market',
         description:
           'Web search + summarize competitors relevant to the draft spec',
-        inputSchema: {
+        inputSchema: z.object({
           spec: specSchema,
           locale: z.enum(['sv', 'en']).default('sv'),
-        },
-        outputSchema: { competitors: z.array(competitorSchema) },
+        }),
+        outputSchema: z.object({ competitors: z.array(competitorSchema) }),
       },
-      async ({ spec, locale }, { authInfo }) => {
-        const limited = await checkToolLimit('analyze_market', authInfo?.token);
+      async ({ spec, locale }, context) => {
+        const limited = await checkToolLimit(
+          'analyze_market',
+          context.http?.authInfo?.token,
+        );
         if (limited) return limited;
         const resolved = await resolveUserSession();
         const effectiveLocale = resolved?.session.locale ?? locale;
@@ -123,15 +129,18 @@ const baseHandler = createMcpHandler(
         title: 'identify gaps',
         description:
           'Find positioning opportunities and suggest spec refinements from competitior analysis',
-        inputSchema: {
+        inputSchema: z.object({
           spec: specSchema,
           competitors: z.array(competitorSchema),
           locale: z.enum(['sv', 'en']).default('sv'),
-        },
-        outputSchema: gapsSchema.shape,
+        }),
+        outputSchema: gapsSchema,
       },
-      async ({ spec, competitors, locale }, { authInfo }) => {
-        const limited = await checkToolLimit('identify_gaps', authInfo?.token);
+      async ({ spec, competitors, locale }, context) => {
+        const limited = await checkToolLimit(
+          'identify_gaps',
+          context.http?.authInfo?.token,
+        );
         if (limited) return limited;
         const resolved = await resolveUserSession();
         const effectiveLocale = resolved?.session.locale ?? locale;
@@ -167,23 +176,21 @@ const baseHandler = createMcpHandler(
         description:
           'Compile session data into a branded PDF and return a signed download link',
 
-        inputSchema: {
+        inputSchema: z.object({
           locale: z.enum(['en', 'sv']).default('sv'),
           spec: specSchema,
           competitors: z.array(competitorSchema),
           gaps: gapsSchema,
           userSessionToken: z.string().optional(),
-        },
-        outputSchema: {
+        }),
+        outputSchema: z.object({
           pdfUrl: z.string().url(),
           expiresAt: z.string().datetime(),
           filename: z.string(),
-        },
+        }),
       },
-      async (
-        { locale, spec, competitors, gaps, userSessionToken },
-        { authInfo },
-      ) => {
+
+      async ({ locale, spec, competitors, gaps, userSessionToken }) => {
         const { redis } = await import('../../../lib/redis');
 
         let effectiveToken: string | null = null;
@@ -231,16 +238,16 @@ const baseHandler = createMcpHandler(
         title: 'save project',
         description:
           'Persist the session and PDF across conversations per client',
-        inputSchema: {
+        inputSchema: z.object({
           pdfUrl: z.string().url(),
           spec: specSchema,
           competitors: z.array(competitorSchema),
           gaps: gapsSchema,
-        },
-        outputSchema: {
+        }),
+        outputSchema: z.object({
           projectId: z.string(),
           savedAt: z.string().datetime(),
-        },
+        }),
       },
       async ({ spec }) => {
         const saved = {
@@ -260,8 +267,7 @@ const baseHandler = createMcpHandler(
       },
     );
   },
-  {},
-  { basePath: '/api' },
+  { serverInfo: { name: 'groundwork', version: '1.0.0' } },
 );
 
 async function verifyToken(req: Request, bearerToken?: string) {
@@ -282,7 +288,19 @@ async function verifyToken(req: Request, bearerToken?: string) {
     extra: session,
   };
 }
+// mcp-handler skips the SDK's body limit, see POR-54
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MiB, adjust after measuring a real generate_pdf request
 
-const handler = withMcpAuth(baseHandler, verifyToken, { required: true });
+async function withBodyLimit(req: Request) {
+  if (req.method === 'POST') {
+    const length = Number(req.headers.get('content-length'));
+    if (!length) return new Response('Length Required', { status: 411 });
+    if (length > MAX_BODY_BYTES)
+      return new Response('Payload Too Large', { status: 413 });
+  }
+  return baseHandler(req);
+}
 
-export { handler as GET, handler as POST, handler as DELETE };
+const handler = withMcpAuth(withBodyLimit, verifyToken, { required: true });
+
+export { handler as GET, handler as POST };

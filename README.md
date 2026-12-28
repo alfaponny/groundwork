@@ -1,6 +1,6 @@
 # Groundwork — AI client finder 
 
-**Next.js · TypeScript · MCP · Docker · License: MIT**
+**Next.js · TypeScript · MCP · License: MIT**
 
 A ChatGPT-native lead-generation app built on the [OpenAI Apps SDK](https://developers.openai.com/api/docs/guides/agents) (MCP). A prospect answers five short discovery questions in an embedded chat widget and, in return, gets a genuinely useful deliverable: an AI-generated **product spec**, a **competitor/market analysis** (via live web search), a **gap analysis**, and a rough **time estimate** — packaged as a branded **PDF** they can download immediately. Email delivery is optional.
 
@@ -44,7 +44,7 @@ The app is **bilingual (Swedish / English)** — all UI copy, prompts, and PDF t
 | Session store | Upstash Redis over HTTP (`@upstash/redis`), TTL-based |
 | Email | SMTP (Nodemailer) |
 | Styling | Tailwind CSS |
-| Deployment | Docker |
+| Deployment | Vercel |
 
 ## Project Structure
 
@@ -113,9 +113,3 @@ npm run dev
 
 The MCP tool chain runs against the deployed server; see comments in `src/app/api/mcp/route.ts` for local testing via the MCP Inspector.
 
-**Docker**
-
-```bash
-docker build -t groundwork:latest .
-docker run -p 3000:3000 groundwork:latest
-```

@@ -1,5 +1,5 @@
-import OpenAI from 'openai';
-import { zodTextFormat } from 'openai/helpers/zod';
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { gapsSchema, type Spec, type Competitor } from '../schemas/spec';
 
 export const identifyGaps = async ({
@@ -11,20 +11,28 @@ export const identifyGaps = async ({
   competitors: Competitor[];
   locale: 'sv' | 'en';
 }) => {
-  const openAi = new OpenAI();
+  const client = new Anthropic();
 
   const prompt = `Find positioning opportunities 
   and suggest spec refinements from competitor analysis.
        Respond in ${locale === 'sv' ? 'Swedish' : 'English'}.`;
 
-  const response = await openAi.responses.parse({
-    model: 'gpt-5.4-mini',
-    input: [
-      { role: 'system', content: prompt },
+  const response = await client.messages.parse({
+    model: 'claude-opus-5-5',
+    max_tokens: 16000,
+    system: prompt,
+    messages: [
       { role: 'user', content: JSON.stringify({ spec, competitors }) },
     ],
-    text: { format: zodTextFormat(gapsSchema, 'gaps') },
+    output_config: {
+      format: zodOutputFormat(gapsSchema),
+      effort: 'medium',
+    },
   });
 
-  return response.output_parsed!;
+  if (!response.parsed_output) {
+    throw new Error(`identifyGaps failed: stop_reason=${response.stop_reason}`);
+  }
+
+  return response.parsed_output;
 };

@@ -1,5 +1,5 @@
-import OpenAI from 'openai';
-import { zodTextFormat } from 'openai/helpers/zod';
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { developer } from '@/src/brand/developer';
 import { specCoreSchema, type Answers } from '../schemas/spec';
 
@@ -10,20 +10,26 @@ export const generateSpec = async ({
   answers: Answers;
   locale: 'sv' | 'en';
 }) => {
-  const openAi = new OpenAI();
+  const client = new Anthropic();
 
   const prompt = `You're a product spec writer for ${developer.name},
     ${developer.descriptor}. Given 5 discovery answers, produce a concise product spec.
     Respond in ${locale === 'sv' ? 'Swedish' : 'English'}.`;
 
-  const response = await openAi.responses.parse({
-    model: 'gpt-5.4-mini',
-    input: [
-      { role: 'system', content: prompt },
-      { role: 'user', content: JSON.stringify(answers) },
-    ],
-    text: { format: zodTextFormat(specCoreSchema, 'spec') },
+  const response = await client.messages.parse({
+    model: 'claude-opus-5-5',
+    max_tokens: 16000,
+    system: prompt,
+    messages: [{ role: 'user', content: JSON.stringify(answers) }],
+    output_config: {
+      format: zodOutputFormat(specCoreSchema),
+      effort: 'medium',
+    },
   });
 
-  return response.output_parsed!;
+  if (!response.parsed_output) {
+    throw new Error(`generateSpec failed: stop_reason=${response.stop_reason}`);
+  }
+
+  return response.parsed_output;
 };

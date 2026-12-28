@@ -22,6 +22,16 @@ export const generateSpec = async ({
     
     Judge the size as the hours ${developer.name}, working alone, would need to build it, and choose the tier whose range fits:
     ${tiers}
+
+    Use Karina's own projects as reference points:
+    - large, top of the range: Groundwork. An AI chat that interviews a visitor about their project, does web research, and produces a branded PDF with an estimate, using an MCP server for its tools, session storage and email.
+    - large, low of the range: Kleer–Aboard payroll integration. A weekly sync that keeps employee data in the payroll system Kleer up to date with the HR system Aboard, and flags people who only exist in one of them.
+
+    Smaller jobs, for comparison:
+    - small: fixing a broken contact form, or a few changes to an existing site.
+    - medium: a website of a few pages for a small business, with a simple booking or contact flow. 
+
+    If the project builds on existing code written by someone else, which Karina hasn't seen (not a standard platform like Shopify or WordPress), choose the higher tier when you're unsure between two.
     
     Respond in ${locale === 'sv' ? 'Swedish' : 'English'}.`;
 

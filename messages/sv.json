@@ -7,12 +7,6 @@
     "submit": { "label": "Skicka" },
     "submitError": "Något gick fel. Försök igen senare.",
     "chatLoading": "Laddar chatten...",
-    "complexity": {
-      "label": "Hur komplex är din idé?",
-      "simple": "Enkel",
-      "medium": "Medium",
-      "advanced": "Avancerad"
-    },
     "errors": {
       "name": {
         "tooShort": "Obligatoriskt fält. Namn måste vara minst 2 tecken.",

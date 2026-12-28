@@ -7,12 +7,6 @@
     "submit": { "label": "Submit" },
     "submitError": "Something went wrong. Please try again later.",
     "chatLoading": "Loading chat...",
-    "complexity": {
-      "label": "How complex is your idea?",
-      "simple": "Simple",
-      "medium": "Medium",
-      "advanced": "Advanced"
-    },
     "errors": {
       "name": {
         "tooShort": "Required field. Name must be at least 2 characters.",

@@ -178,8 +178,8 @@ const baseHandler = createMcpHandler(
         inputSchema: z.object({
           locale: z.enum(['en', 'sv']).default('sv'),
           spec: specSchema,
-          competitors: z.array(competitorSchema),
-          gaps: gapsSchema,
+          competitors: z.array(competitorSchema).optional(),
+          gaps: gapsSchema.optional(),
           userSessionToken: z.string().optional(),
         }),
         outputSchema: z.object({
@@ -208,7 +208,13 @@ const baseHandler = createMcpHandler(
         const session = await getSession(effectiveToken);
         if (!session) throw new Error('Session not found');
 
-        const fullSession = { ...session, spec, competitors, gaps, locale };
+        const fullSession = {
+          ...session,
+          spec,
+          competitors: competitors ?? session.competitors,
+          gaps: gaps ?? session.gaps,
+          locale,
+        };
         const result = await generatePdf({
           token: effectiveToken,
           session: fullSession,

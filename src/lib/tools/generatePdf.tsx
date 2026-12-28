@@ -12,10 +12,8 @@ export async function generatePdf({
   token: string;
   session: Session;
 }) {
-  if (!session.spec || !session.competitors || !session.gaps) {
-    throw new Error(
-      'Session is missing spec, competitors or gaps. Failed to generate PDF.',
-    );
+  if (!session.spec) {
+    throw new Error('Session is missing spec. Failed to generate PDF.');
   }
   const t = await getTranslations({
     locale: session.locale,

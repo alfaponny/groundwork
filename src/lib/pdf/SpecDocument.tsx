@@ -28,8 +28,8 @@ const CONTACT_EMAIL = developer.salesEmail;
 
 export type SpecPdfProps = {
   spec: Spec;
-  competitors: Competitor[];
-  gaps: Gaps;
+  competitors?: Competitor[];
+  gaps?: Gaps;
   t: T;
   logoSrc?: string;
   contact?: { name: string; company: string; email: string };
@@ -157,9 +157,7 @@ function SpecHighlights({ spec, t }: { spec: Spec; t: T }) {
           return (
             <TableRow key={tier} highlight={selected}>
               <TableCell flex={TIME_COLS.size}>
-                <Text
-                  style={selected ? textStyles.strong : undefined}
-                >
+                <Text style={selected ? textStyles.strong : undefined}>
                   {t(`spec.tier.${tier}`)}
                 </Text>
                 {selected && (
@@ -209,8 +207,10 @@ export function SpecDocument({
       <Page size="A4" style={pageStyles.page}>
         <DocHeader title={spec.title} logoSrc={logoSrc} />
         <Briefing spec={spec} t={t} />
-        <Competitors competitors={competitors} t={t} />
-        <Gap gaps={gaps} t={t} />
+        {competitors?.length ? (
+          <Competitors competitors={competitors} t={t} />
+        ) : null}
+        {gaps && <Gap gaps={gaps} t={t} />}
         <SpecHighlights spec={spec} t={t} />
         <NextStep t={t} />
         <PageFooter />

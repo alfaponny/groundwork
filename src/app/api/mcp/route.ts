@@ -63,8 +63,7 @@ const baseHandler = createMcpHandler(
 
         const spec = {
           ...core,
-          complexityTier: answers.complexityLevel,
-          hourEstimate: hoursFor(answers.complexityLevel),
+          hourEstimate: hoursFor(core.complexityTier),
         };
         if (resolved)
           await updateSession(resolved.token, {

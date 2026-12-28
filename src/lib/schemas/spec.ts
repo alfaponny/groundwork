@@ -15,7 +15,9 @@ export const answersSchema = z.object({
   targetUsers: z.string(),
   keyProblems: z.string(),
   timeline: z.string(),
-  complexityLevel: z.enum(['small', 'medium', 'large', 'open']),
+  projectStatus: z.enum(['new', 'existing']),
+  references: z.string().optional(),
+  existingSetup: z.string().optional(),
 });
 export type Answers = z.infer<typeof answersSchema>;
 
@@ -37,6 +39,5 @@ export type Gaps = z.infer<typeof gapsSchema>;
 
 export const specCoreSchema = specSchema.omit({
   hourEstimate: true,
-  complexityTier: true,
 });
 export type SpecCore = z.infer<typeof specCoreSchema>;
